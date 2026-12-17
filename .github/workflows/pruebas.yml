@@ -12,3 +12,5 @@ jobs:
       - run: curl -fL -o junit.jar https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar
       - run: javac -encoding UTF-8 -d out -cp junit.jar src/Calculos.java tests/CalculosTest.java
       - run: java -jar junit.jar execute -cp out --scan-classpath
+      - run: cd formulario && javac -Xlint:all -encoding UTF-8 -d out App.java Pruebas.java && java -cp out Pruebas
+      - run: cd formulario && javac -Xlint:all -encoding UTF-8 -d out App.java Pruebas.java && java -cp out Pruebas

@@ -82,6 +82,7 @@ public class App {
             if (v.isEmpty() && !CAMPOS[i].equals("telefono")) return "El campo " + CAMPOS[i] + " es obligatorio.";
             if (v.length() > MAX[i]) return "El campo " + CAMPOS[i] + " admite máximo " + MAX[i] + " caracteres.";
         }
+        if (!d.get("documento").matches("[A-Za-z0-9]+")) return "El documento solo admite letras y números.";
         if (!d.get("correo").matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) return "El correo no tiene un formato válido.";
         for (String[] a : lista)
             if (a[2].equals(d.get("documento")) && !a[2].equals(original)) return "Ese documento ya está registrado.";
@@ -124,7 +125,7 @@ public class App {
             String doc = URLEncoder.encode(a[2], StandardCharsets.UTF_8);
             h.append("<li>").append(esc(a[0] + " " + a[1] + " - " + a[2] + " - Ficha " + a[5]))
              .append(" <a href='/editar?documento=").append(doc).append("'>Editar</a> ")
-             .append("<form method='post' action='/eliminar'><input type='hidden' name='original' value=\"")
+             .append("<form method='post' action='/eliminar' onsubmit=\"return confirm('¿Eliminar este aprendiz?')\"><input type='hidden' name='original' value=\"")
              .append(esc(a[2])).append("\"><button>Eliminar</button></form></li>");
         }
         return h.append("</ul></main></body></html>").toString();

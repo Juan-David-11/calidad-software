@@ -20,6 +20,8 @@ public class Pruebas {
         caso("CP-07 Editar aprendiz", "/", ana.replace("Ana", "Maria") + "&original=123", 200, "Maria Ruiz");
         caso("CP-08 Eliminar aprendiz", "/eliminar", "original=123", 200, "Aprendiz eliminado");
 
+        caso("CP-09 Documento con símbolos (H-01)", "/", ana.replace("123", "%23%23%23"), 400, "solo admite");
+
         System.out.println("Fallos: " + fallos);
         System.exit(fallos == 0 ? 0 : 1);
     }

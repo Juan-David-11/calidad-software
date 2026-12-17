@@ -1,2 +1,4 @@
 out/
 junit.jar
+*.class
+aprendices.tsv
